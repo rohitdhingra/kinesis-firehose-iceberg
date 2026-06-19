@@ -4,9 +4,9 @@ kinesis-firehose-iceberg
 # Labs
 ```
 
-export AWS_ACCOUNT_ID="XX"
-export BUCKET_NAME="XX"
-export AWS_REGION="XX"
+export AWS_ACCOUNT_ID="703262099097"
+export BUCKET_NAME="athena-s3-rd-bucket"
+export AWS_REGION="ap-south-1"
 
 aws iam create-policy --policy-name FirehoseGlueS3Policy --policy-document '{
     "Version": "2012-10-17",
@@ -57,7 +57,7 @@ aws iam create-role --role-name FirehoseGlueS3Role --assume-role-policy-document
     ]
 }'
 
-aws iam attach-role-policy --role-name FirehoseGlueS3Role --policy-arn arn:aws:iam::867098943567:policy/FirehoseGlueS3Policy
+aws iam attach-role-policy --role-name FirehoseGlueS3Role --policy-arn arn:aws:iam::703262099097:policy/FirehoseGlueS3Policy
 
 
 
@@ -69,7 +69,7 @@ FIREHOSE
     "UniqueKeys": [
       "customer_id","phone_numbers","city","date","address"
     ],
-    "S3ErrorOutputPrefix": "s3://XXX/error-logs/"
+    "S3ErrorOutputPrefix": "s3://athena-s3-rd-bucket/error-logs/"
   }
 ]
 
@@ -166,3 +166,7 @@ main(DeliveryStreamName='')
 
 ```
 
+Save the above python code in a file named main.py
+Update the DeliveryStreamName with actual one
+Run pip install faker
+Run python main.py to send data to kinesis firehose stream
